@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info:
+  title: API
+  version: 1.0.0
+  description: |-
+    API
+servers:
+  - url: http://localhost:8080
+    description: Local
+
+tags:
+  - name: HealthZ
+    description: health check endpoint
+
+paths:
+  /api/v1/healthz:
+    get:
+      summary: Health check
+      description: Check the health of the API
+      tags:
+        - HealthZ
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+
+######################################################################## Components
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
